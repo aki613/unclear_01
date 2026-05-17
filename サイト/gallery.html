@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gallery — unclear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Sans+JP:wght@300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">unclear</a>
+    <div class="nav-links">
+      <a href="gallery.html">gallery</a>
+      <a href="about.html">about</a>
+      <a href="contact.html">contact</a>
+    </div>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="menu-overlay" id="menuOverlay">
+    <a href="gallery.html">gallery</a>
+    <a href="about.html">about</a>
+    <a href="contact.html">contact</a>
+  </div>
+
+  <main class="gallery-body">
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <div class="lb-placeholder"></div>
+  </div>
+
+  <script src="script.js"></script>
+<script>
+  const NUM_PHOTOS = 6;
+  const grid = document.getElementById('galleryGrid');
+
+  for (let i = 1; i <= NUM_PHOTOS; i++) {
+    const num = String(i).padStart(2, '0');
+    const el = document.createElement('div');
+    el.className = 'gallery-item';
+    const img = document.createElement('img');
+    img.src = `images/gallery_image/photo_${num}.jpg`;
+    img.alt = '';
+    el.appendChild(img);
+    el.addEventListener('click', () => openLightbox(num));
+    grid.appendChild(el);
+  }
+
+  function openLightbox(num) {
+    const lightbox = document.getElementById('lightbox');
+    lightbox.innerHTML = '';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'lb-close';
+    closeBtn.textContent = '✕';
+    closeBtn.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    const img = document.createElement('img');
+    img.src = `images/gallery_image/photo_${num}.jpg`;
+    img.className = 'lb-img';
+
+    lightbox.appendChild(closeBtn);
+    lightbox.appendChild(img);
+    lightbox.classList.add('open');
+  }
+
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+</script>
+</body>
+</html>
